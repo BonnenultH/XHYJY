@@ -83,4 +83,6 @@ public:
 
 	//异步接受数据
 	TQueue<TArray<uint8>, EQueueMode::Mpsc> ReceivedDataQueue;
+	//服务器重连
+	FTimerHandle ReconnectTimerHandle;
 };

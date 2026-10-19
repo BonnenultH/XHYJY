@@ -38,8 +38,9 @@ void AVDSocket::BeginPlay()
 
 void AVDSocket::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	GetWorld()->GetTimerManager().ClearTimer(ReconnectTimerHandle);
+	CloseSocket();
 	Super::EndPlay(EndPlayReason);
-    CloseSocket();
 	
 }
 
@@ -70,6 +71,15 @@ void AVDSocket::CreateSocket()
 	Addr->SetPort(Port);
 
 	_TcpSocket = ISocketSubsystem::Get(PLATFORM_SOCKETSUBSYSTEM)->CreateSocket(NAME_Stream, "TCPClient", false);
+
+	if (!_TcpSocket)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("创建 Socket 失败，2秒后重试"));
+		GetWorld()->GetTimerManager().SetTimer(
+			ReconnectTimerHandle, this, &AVDSocket::CreateSocket, 2.0f, false);
+		return;
+	}
+	
 	bConnect = _TcpSocket->Connect(*Addr);
 
 	bool bCanBind = false;
@@ -79,19 +89,23 @@ void AVDSocket::CreateSocket()
 		_ClientIP = ClientIP->ToString(false);
 	}
 	UE_LOG(LogTemp, Log, TEXT("My IP is %s;My Server IP is %s"), *_ClientIP, *_ServerIp)
+
 	
-	if(bConnect)
+	if (bConnect)
 	{
-		UE_LOG(LogTemp, Log, TEXT("链接成功"));
+		GetWorld()->GetTimerManager().ClearTimer(ReconnectTimerHandle);
+		UE_LOG(LogTemp, Log, TEXT("连接成功"));
 		SendData(EActionCode::ClintIP, _ClientIP);
-		
-		//StartReceiving();
+
+		// StartReceiving();  // 保持注释，Tick 负责接收
 	}
 	else
 	{
-		UE_LOG(LogTemp, Log, TEXT("链接失败"));
+		UE_LOG(LogTemp, Warning, TEXT("连接失败，2 秒后重试"));
+		CloseSocket();
+		GetWorld()->GetTimerManager().SetTimer(
+			ReconnectTimerHandle, this, &AVDSocket::CreateSocket, 2.0f, false);
 	}
-
 	
 }
 
@@ -103,6 +117,8 @@ void AVDSocket::CloseSocket()
 		ISocketSubsystem::Get(PLATFORM_SOCKETSUBSYSTEM)->DestroySocket(_TcpSocket);
 		_TcpSocket =nullptr;
 	}
+	bConnect = false;
+	ReceiveData.Empty();
 }
 
 
