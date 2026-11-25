@@ -37,6 +37,27 @@ void AA_SinglePart::NotifyActorOnClicked(FKey ButtonPressed)
 	}
 }
 
+void AA_SinglePart::NotifyActorOnInputTouchBegin(
+	const ETouchIndex::Type FingerIndex)
+{
+	UE_LOG(LogTemp, Warning, TEXT("触摸到了火箭部件"));
+
+	AVDPawn* Pawn = Cast<AVDPawn>(
+		UGameplayStatics::GetPlayerPawn(this, 0));
+
+	if (!IsValid(Pawn) || !IsValid(Pawn->SceneManager) ||
+		!Pawn->SceneManager->GetSelectable())
+	{
+		return;
+	}
+
+	Super::NotifyActorOnInputTouchBegin(FingerIndex);
+
+	Pawn->SceneManager->SetSelectable(false);
+	OnRocketClick.Broadcast(this);
+}
+
+
 // Called every frame
 void AA_SinglePart::Tick(float DeltaTime)
 {

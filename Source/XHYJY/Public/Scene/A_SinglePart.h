@@ -24,7 +24,10 @@ protected:
 
 	UFUNCTION()
 	virtual void NotifyActorOnClicked(FKey ButtonPressed) override;
-	
+
+	UFUNCTION()
+	virtual void NotifyActorOnInputTouchBegin(
+		const ETouchIndex::Type FingerIndex) override;
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
