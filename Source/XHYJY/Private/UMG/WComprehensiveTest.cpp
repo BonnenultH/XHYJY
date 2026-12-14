@@ -108,6 +108,12 @@ void UWComprehensiveTest::ClickedButtonD()
 
 void UWComprehensiveTest::ClickedButtonExplaination()
 {
+	if (bQuestionTransitionInProgress)
+	{
+		return;
+	}
+
+	bQuestionTransitionInProgress = true;
 	PlayAnimationReverse(QuestionShow);
 	FTimerHandle ExplainationDelayShow;
 	GetWorld()->GetTimerManager().SetTimer(ExplainationDelayShow,this, &UWComprehensiveTest::ClickedExplainShow,0.25f,false);
@@ -116,6 +122,12 @@ void UWComprehensiveTest::ClickedButtonExplaination()
 
 void UWComprehensiveTest::ClickedButtonNext()
 {
+	if (bQuestionTransitionInProgress || bButtonAble)
+	{
+		return;
+	}
+
+	bQuestionTransitionInProgress = true;
 	if (CanvasPanel_Ques->GetVisibility() == ESlateVisibility::SelfHitTestInvisible)
 	{
 		PlayAnimationReverse(QuestionShow);
@@ -133,10 +145,17 @@ void UWComprehensiveTest::ClickedButtonNext()
 void UWComprehensiveTest::ClickedExplainShow()
 {
 	PlayAnimation(ExplainationShow);
+	bQuestionTransitionInProgress = false;
 }
 
 void UWComprehensiveTest::ClikedBack()
 {
+	if (bQuestionTransitionInProgress)
+	{
+		return;
+	}
+
+	bQuestionTransitionInProgress = true;
 	PlayAnimationReverse(ExplainationShow);
 	FTimerHandle QuesShow;
 	GetWorld()->GetTimerManager().SetTimer(QuesShow,this, &UWComprehensiveTest::ClikedQuesShow,0.25f,false);
@@ -144,13 +163,13 @@ void UWComprehensiveTest::ClikedBack()
 
 void UWComprehensiveTest::ClikedQuesShow()
 {
-	
 	PlayAnimation(QuestionShow);
+	bQuestionTransitionInProgress = false;
 }
 
 void UWComprehensiveTest::CheckSelectRight(UTextBlock* CurButton, EAnswer ButtonType,UImage* Image)
 {
-	if(!bButtonAble || !CurButton)
+	if (!bButtonAble || bQuestionTransitionInProgress || !CurButton)
 		return;
 
 	const EAnswer RightAnswer = UIManager->TestsAry[QuesNum].RightAnswer;
@@ -216,6 +235,7 @@ void UWComprehensiveTest::ShowNextQue()
 	
 	QuesNum++;
 	InitQuestions();
+	bQuestionTransitionInProgress = false;
 }
 
 

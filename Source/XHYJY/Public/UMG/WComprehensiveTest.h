@@ -130,5 +130,6 @@ protected:
 	int32 QuesNum = 0;
 	
 	bool bButtonAble = true;
+	bool bQuestionTransitionInProgress = false;
 	
 };
