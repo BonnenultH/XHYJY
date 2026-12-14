@@ -124,7 +124,11 @@ public:
 	UPROPERTY()
 	UTexture2D* D;
 	
-
+	UPROPERTY()
+	UTexture2D* WrongChoice;
+	UPROPERTY()
+	UTexture2D* RightChoice;
+	
 	UPROPERTY()
 	UMaterial* WarningMaterial;
 

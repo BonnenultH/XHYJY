@@ -44,17 +44,6 @@ void UWBookLaunch::InitWidget()
 	{
 		Image_Level->SetBrushFromTexture(ResourceManager->D);
 	}
-
-	
-	//时间更改
-	// //float totaltime = MyGameInstance->Time;
-	// float totaltime = UIManager->ManagerMinute;
-	// //本地运行
-	// //float totaltime = 8;
-	// TimeStr = TimeFormat(totaltime - UIManager->ManagerMinute);
-	// TimeStr.Append(":");
-	// TimeStr.Append(TimeFormat(59.0 - UIManager->ManagerSecond));
-
 	
 	const float UsedSecondsFloat =UIManager->TotalMinutes * 60.0f- (UIManager->ManagerMinute * 60.0f+ UIManager->ManagerSecond);
 
@@ -77,6 +66,7 @@ void UWBookLaunch::GameRestart()
 {
 	//新版本的型号研究院打开这个
 	MyTCPSocket->SendData();
+	MyTCPSocket->SendLocalReportLog();
 	MyTCPSocket->GameEnd();
 
 	//线下和平里
