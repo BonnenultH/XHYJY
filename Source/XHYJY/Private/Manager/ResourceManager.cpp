@@ -105,6 +105,11 @@ AResourceManager::AResourceManager()
 	ConstructorHelpers::FObjectFinder<UTexture2D> DObj(TEXT("'/Game/UMG/BookLaunch/D.D'"));
 	D= DObj.Object;
 
+	ConstructorHelpers::FObjectFinder<UTexture2D> WrongObj(TEXT("'/Game/UMG/ComprehensiveTest/Wrong.Wrong'"));
+	WrongChoice= WrongObj.Object;
+	ConstructorHelpers::FObjectFinder<UTexture2D> RightObj(TEXT("'/Game/UMG/ComprehensiveTest/Right.Right'"));
+	RightChoice= RightObj.Object;
+	
 	ConstructorHelpers::FObjectFinder<USoundWave> BGMSoundUI(TEXT("'/Game/Sound/UIbgm.UIbgm'"));
 	BGMSound = BGMSoundUI.Object;
 

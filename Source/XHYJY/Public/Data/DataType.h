@@ -510,6 +510,9 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	EAnswer RightAnswer;
+
+	UPROPERTY(EditAnywhere,BlueprintReadWrite)
+	FString AnswerExplanation;
 	
 };
 
