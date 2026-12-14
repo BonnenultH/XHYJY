@@ -110,7 +110,7 @@ void UWComprehensiveTest::ClickedButtonExplaination()
 {
 	PlayAnimationReverse(QuestionShow);
 	FTimerHandle ExplainationDelayShow;
-	GetWorld()->GetTimerManager().SetTimer(ExplainationDelayShow,this, &UWComprehensiveTest::ClickedExplainShow,0.75f,false);
+	GetWorld()->GetTimerManager().SetTimer(ExplainationDelayShow,this, &UWComprehensiveTest::ClickedExplainShow,0.25f,false);
 	
 }
 
@@ -126,7 +126,7 @@ void UWComprehensiveTest::ClickedButtonNext()
 	}
 	
 	FTimerHandle DelayShowNext;
-	GetWorld()->GetTimerManager().SetTimer(DelayShowNext,this, &UWComprehensiveTest::ShowNextQue,0.75f,false);
+	GetWorld()->GetTimerManager().SetTimer(DelayShowNext,this, &UWComprehensiveTest::ShowNextQue,0.25f,false);
 	
 }
 
@@ -139,7 +139,7 @@ void UWComprehensiveTest::ClikedBack()
 {
 	PlayAnimationReverse(ExplainationShow);
 	FTimerHandle QuesShow;
-	GetWorld()->GetTimerManager().SetTimer(QuesShow,this, &UWComprehensiveTest::ClikedQuesShow,0.75f,false);
+	GetWorld()->GetTimerManager().SetTimer(QuesShow,this, &UWComprehensiveTest::ClikedQuesShow,0.25f,false);
 }
 
 void UWComprehensiveTest::ClikedQuesShow()
